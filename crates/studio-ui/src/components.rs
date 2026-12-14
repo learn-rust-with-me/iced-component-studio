@@ -188,7 +188,7 @@ pub fn range_slider<'a, M: Clone + 'a>(
         percentage_heading(label.into(), value),
         slider(0.0..=100.0, value, on_change)
             .height(CONTROL_SLIDER)
-            .step(1.0)
+            .step(1.0_f32)
             .style(|theme, status| {
                 let mut style = slider::default(theme, status).with_circular_handle(RADIUS_MD);
                 style.rail.width = SPACE_SM;

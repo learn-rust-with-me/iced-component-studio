@@ -18,6 +18,6 @@ Avoid implementing later phases before foundation is accepted. Use small cohesiv
 - T001–T007: implementation candidate and CI configuration authored, not build-accepted.
 - T008: cancelled by owner; no external process tooling required.
 - UI/UX design tooling: UI UX Pro Max v2.15.0 pinned; optional project-local installer and separate Windows/Linux smoke workflow authored. Install/search verified on both OSes (4/4 jobs); native polish candidate uses Swiss/minimal guidance. Do not relax release gates.
-- T009–T010: baseline build/test passed; unused Theme import removed, verified Cargo.lock and Rustfmt output imported; rerun strict exact-head Windows/Linux CI and fix any remaining diagnostics.
+- T009–T010: baseline build/test passed; unused Theme import removed, verified Cargo.lock and Rustfmt output imported; native upgrade push CPU build/test (11/11 per OS) and GPU compile passed, Clippy float-literal warning remediated with explicit f32 slider step; verify strict exact-head CI on the remediated HEAD.
 - T011–T012: physical desktop UAT, evidence and approval pending.
 - Start at README CURRENT DEVELOPMENT PLAN and `docs/PHASE-001.md`. No merge, release or crate publication without acceptance.

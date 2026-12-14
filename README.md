@@ -14,7 +14,9 @@ Thư viện component Rust + Iced 0.14 dùng lại được và desktop gallery 
 - Exact-head baseline c4e2923: UI UX Tooling Smoke PASS (4/4 jobs); Rust CPU check, tests (8 per runner), build and GPU check PASS, strict Clippy FAIL (unused Theme import), Rustfmt skipped. See `docs/VALIDATION.md`.
 - Native upgrade candidate: tokenized control/layout sizes, indigo accent, native states and explicit status, adaptive gallery panels, editable properties and matching snippets. No new Cargo dependency. Removed unused import; added regression tests.
 - Cargo.lock: exact verified baseline artifact imported (331 packages; Git blob `2b92afbe98c00d5f8f0e9380ea0f3fcd08a2eeb5`). Read-only handoff run 49204189601 passed; Rustfmt output for all seven Rust source files imported. Temporary handoff workflow removed.
-- Next: verify the final committed lockfile and formatting on strict exact-head Windows/Linux CI, fix any new compiler/Clippy diagnostics, and record evidence. Actual desktop UAT remains required.
+- Upgrade candidate bf290e8: CPU check, 11/11 tests, CPU executable build and GPU compile passed on both OSes in push run 49204189524. Strict Clippy found a new float-literal fallback warning in slider step; use `1.0_f32` (no lint suppression).
+- Locked CI at 6a83c53: both lockfile jobs verified the expected SHA-256; UI UX Tooling Smoke PR run 49204339053 PASS (2/2).
+- Next: verify strict CI on the remediated current HEAD, including Clippy and Rustfmt, then record evidence. Actual desktop UAT remains required.
 - Do not merge main, create a release or publish crates before acceptance and approval. See `docs/BOOTSTRAP.md`, `docs/VALIDATION.md` and `ROADMAP.md`.
 
 ## Chạy thử
