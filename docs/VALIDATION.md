@@ -20,3 +20,8 @@ Reference APIs reviewed during source preparation: Iced 0.14.0 docs. See README 
 ## Process simplification (2026-12-14)
 - Owner requested removal of Spec Kit. Its setup and convergence requirements are cancelled, not passed.
 - Requirements and acceptance criteria are consolidated in `docs/PHASE-001.md`. Rust source, Cargo manifests, design tokens, CI and manual UAT checklist are preserved unchanged. Build acceptance still requires evidence.
+
+## UI/UX tooling integration (2026-12-14)
+- Upstream: nextlevelbuilder/ui-ux-pro-max-skill, tag v2.15.0, commit `a38d04c3d5c298c851dbe5e6ee1965ee3de42cb5` (MIT); pinned via Git submodule, not a Rust dependency.
+- The Codex destination and upstream search CLI were inspected at that ref. A project-local installer copies tracked release assets, preserves the upstream license, and adapts only the Claude-specific search path to the documented Codex directory. No global install, remote font fetch, runtime scripting or changes to the Rust component implementation.
+- Separate Windows/Linux smoke workflow authored for submodule checkout, local install and search commands. Actual execution and design-system search output remain pending evidence; no rendered UI acceptance claimed. Phase 001 Rust CI and UAT gates remain unchanged.

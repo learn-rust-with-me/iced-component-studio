@@ -7,10 +7,11 @@ Thư viện component Rust + Iced 0.14 dùng lại được và desktop gallery 
 - Phase 001 scope and task checklist: `docs/PHASE-001.md`.
 - Repository: `learn-rust-with-me/iced-component-studio` (public, existing LICENSE retained).
 - Development branch: `001-component-foundation`; base branch: `main`.
-- Checkpoint: `PHASE001_SOURCE_IMPORTED — CI_ACCEPTANCE_PENDING` (2026-12-14).
+- Checkpoint: `PHASE001_UIUX_TOOLING_ADDED — CI_ACCEPTANCE_PENDING` (2026-12-14).
 - GitHub repository access verified (ID 1495737430, push permission true). Base commit: `2dccb95fe32a3e492c63bb253ad398c0251d95c7`. Import the Phase 001 bootstrap candidate without changing main or creating a release.
 - T001–T007: source/docs authored and CI configuration prepared; no build acceptance claimed. T008: cancelled (process dependency removed by owner). T009–T012: pending.
-- Next: inspect exact-head CI for the import commit, obtain compiler diagnostics and shared Cargo.lock artifact, fix source/formatting, commit Cargo.lock and rerun Windows/Linux CI. Perform actual desktop UAT before acceptance.
+- UI/UX tooling: upstream UI UX Pro Max v2.15.0 pinned as a development-only submodule. Project-local Codex setup and smoke checks are provided; installation/search execution pending CI evidence. See `docs/UI-UX-PRO-MAX.md`.
+- Next: inspect exact-head CI for the current commit, obtain compiler diagnostics and shared Cargo.lock artifact, fix source/formatting, commit Cargo.lock and rerun Windows/Linux CI. Perform actual desktop UAT before acceptance.
 - Do not merge main, create a release or publish crates before acceptance and approval. See `docs/BOOTSTRAP.md`, `docs/VALIDATION.md` and `ROADMAP.md`.
 
 ## Chạy thử
@@ -67,3 +68,14 @@ cargo clippy --workspace --all-targets --all-features
 ```
 
 Chưa có Cargo.lock vì chưa chạy Cargo trong môi trường tạo gói. CI bootstrap tạo lockfile một lần nếu chưa tồn tại, lưu artifact `shared-cargo-lock`, và cả hai hệ điều hành dùng cùng lockfile với `--locked`. Commit Cargo.lock vào nhánh feature, chạy lại CI tại exact HEAD; CI bootstrap chưa đủ điều kiện nghiệm thu khi lockfile chưa được commit. Các gate Clippy và rustfmt nghiêm ngặt; chạy `cargo fmt --all` và xử lý lỗi/cảnh báo trước khi nghiệm thu. Kiểm tra thủ công theo `docs/UAT.md`; không coi compile/CI là UAT. Xem `docs/VALIDATION.md` và `ROADMAP.md`.
+
+## UI UX Pro Max (tùy chọn cho thiết kế)
+
+Công cụ hỗ trợ Codex khi thiết kế/review component; không phải thư viện Rust hay dependency runtime. Sau khi cài Git và Python 3.10+, chạy từ repository root:
+
+```bash
+git submodule update --init -- tools/ui-ux-pro-max
+python -B scripts/setup_uiux.py
+```
+
+Linux có thể dùng `python3`, Windows có thể dùng `py -3`. Mở lại Codex để nhận skill `ui-ux-pro-max` trong `.agents/skills/`. Xem cách truy vấn, provenance và quy tắc áp dụng cho Iced trong `docs/UI-UX-PRO-MAX.md`. Không cần cài Node.js; Cargo build/test không cần submodule hoặc Python. Không áp dụng máy móc CSS, React hay stack web vào GUI Iced.

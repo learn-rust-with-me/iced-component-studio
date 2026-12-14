@@ -17,6 +17,7 @@ Avoid implementing later phases before foundation is accepted. Use small cohesiv
 - Repository access verified; Phase 001 imported on branch `001-component-foundation`, retain main and existing LICENSE.
 - T001–T007: implementation candidate and CI configuration authored, not build-accepted.
 - T008: cancelled by owner; no external process tooling required.
+- UI/UX design tooling: UI UX Pro Max v2.15.0 pinned; optional project-local installer and separate Windows/Linux smoke workflow authored. Verify install/search and record evidence; use its guidance for Phase 001 polish and future phases without changing release gates.
 - T009–T010: shared lockfile CI prepared; inspect exact-head jobs, fix diagnostics, commit Cargo.lock, then verify actual compile, test, formatting, Clippy and exact-head Windows/Linux CI.
 - T011–T012: physical desktop UAT, evidence and approval pending.
 - Start at README CURRENT DEVELOPMENT PLAN and `docs/PHASE-001.md`. No merge, release or crate publication without acceptance.
