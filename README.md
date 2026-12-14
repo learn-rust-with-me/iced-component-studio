@@ -7,16 +7,18 @@ Thư viện component Rust + Iced 0.14 dùng lại được và desktop gallery 
 - Phase 001 scope and task checklist: `docs/PHASE-001.md`.
 - Repository: `learn-rust-with-me/iced-component-studio` (public, existing LICENSE retained).
 - Development branch: `001-component-foundation`; base branch: `main`.
-- Checkpoint: `PHASE001_NATIVE_UIUX_UPGRADE — LOCKED_CI_ACCEPTANCE_PENDING` (2026-12-14).
+- Checkpoint: `PHASE001_LOCKED_CI_ACCEPTED — DESKTOP_UAT_PENDING` (2026-12-14).
 - GitHub repository access verified (ID 1495737430, push permission true). Base commit: `2dccb95fe32a3e492c63bb253ad398c0251d95c7`. Import the Phase 001 bootstrap candidate without changing main or creating a release.
-- T001–T007: source/docs authored and CI configuration prepared; no build acceptance claimed. T008: cancelled (process dependency removed by owner). T009–T012: pending.
+- T001–T007: source/docs authored and CI configuration prepared; no build acceptance claimed. T008: cancelled (process dependency removed by owner). T009/T010: PASS at accepted CI candidate; T011 desktop UAT NOT RUN; T012 final approval pending.
 - UI/UX tooling: upstream UI UX Pro Max v2.15.0 pinned as a development-only submodule. Project-local Codex setup and smoke checks are provided; installation, idempotence and searches passed on both OSes at c4e2923. See `docs/UI-UX-PRO-MAX.md`.
 - Exact-head baseline c4e2923: UI UX Tooling Smoke PASS (4/4 jobs); Rust CPU check, tests (8 per runner), build and GPU check PASS, strict Clippy FAIL (unused Theme import), Rustfmt skipped. See `docs/VALIDATION.md`.
 - Native upgrade candidate: tokenized control/layout sizes, indigo accent, native states and explicit status, adaptive gallery panels, editable properties and matching snippets. No new Cargo dependency. Removed unused import; added regression tests.
 - Cargo.lock: exact verified baseline artifact imported (331 packages; Git blob `2b92afbe98c00d5f8f0e9380ea0f3fcd08a2eeb5`). Read-only handoff run 49204189601 passed; Rustfmt output for all seven Rust source files imported. Temporary handoff workflow removed.
 - Upgrade candidate bf290e8: CPU check, 11/11 tests, CPU executable build and GPU compile passed on both OSes in push run 49204189524. Strict Clippy found a new float-literal fallback warning in slider step; use `1.0_f32` (no lint suppression).
 - Locked CI at 6a83c53: both lockfile jobs verified the expected SHA-256; UI UX Tooling Smoke PR run 49204339053 PASS (2/2).
-- Next: verify strict CI on the remediated current HEAD, including Clippy and Rustfmt, then record evidence. Actual desktop UAT remains required.
+- Accepted CI candidate: `8896b3d7c5177671c812ff50aa9a7569b9eb14b1`. Exact-head Push run 49204508224, PR proposed-merge run 49204516198, UI UX smoke run 49204516229: 3/3 workflows, 8/8 jobs, 44/44 executions of 11 distinct tests; strict Clippy and Rustfmt PASS. Proposed-merge tree identical to candidate. Evidence: [docs/evidence/phase001-ci-8896b3d.md](docs/evidence/phase001-ci-8896b3d.md).
+- Current handoff: documentation only; candidate source, Cargo.lock, workflow and submodule unchanged. Check CI for the documentation HEAD separately; do not transfer exact-head status to an unexecuted commit.
+- Next: execute Windows/Linux desktop tests in [docs/UAT.md](docs/UAT.md) and complete a copy of [docs/UAT-REPORT-TEMPLATE.md](docs/UAT-REPORT-TEMPLATE.md) on each machine. Review actual evidence and obtain T012 approval. [Phase 002 Form Controls](docs/PHASE-002.md) is planned, not implemented, and remains gated by T011/T012.
 - Do not merge main, create a release or publish crates before acceptance and approval. See `docs/BOOTSTRAP.md`, `docs/VALIDATION.md` and `ROADMAP.md`.
 
 ## Chạy thử
@@ -69,7 +71,8 @@ cargo fmt --all
 cargo check --locked --workspace --all-targets
 cargo test --locked --workspace --all-targets
 cargo check --locked --workspace --all-targets --all-features
-cargo clippy --locked --workspace --all-targets --all-features
+cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+cargo fmt --all -- --check
 ```
 
 Cargo.lock đã được commit từ artifact được xác minh. CI yêu cầu lockfile được theo dõi bởi Git và cả hai nền tảng kiểm tra cùng một lockfile với `--locked`. Các gate Clippy và rustfmt nghiêm ngặt; chạy `cargo fmt --all` và xử lý lỗi/cảnh báo trước khi nghiệm thu. Kiểm tra thủ công theo `docs/UAT.md`; không coi compile/CI là UAT. Xem `docs/VALIDATION.md` và `ROADMAP.md`.

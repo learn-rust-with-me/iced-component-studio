@@ -41,3 +41,8 @@ Reference APIs reviewed during source preparation: Iced 0.14.0 docs. See README 
 ## Slider lint remediation
 - Upgrade candidate bf290e8afa4186579397ef720f935e34b9546c7f, push CI 49204189524 jobs 151368603355 (Linux) and 151368603376 (Windows): CPU check, 11/11 tests (6 gallery + 5 studio-ui), CPU executable build, GPU check passed. Strict Clippy failed on `float-literal-f32-fallback` at `.step(1.0)` in `components.rs`; the PR Linux job 151368541297 reproduced the same issue. Corrected to `.step(1.0_f32)` on the formatted committed candidate; no allow attributes or gate changes. New CI must verify.
 - Locked candidate 6a83c53e9ba626a2f5457887ce4d2a32a13b9a41: both lockfile jobs (151368953839 / 151368971210) recorded the exact expected Cargo.lock SHA-256. UI UX Tooling Smoke PR run 49204339053 (jobs 151368971355 and 151368971543) PASS; logs confirm pinned install, idempotence and design-system result on both OSes. No runtime UAT performed.
+
+## Final locked CI candidate acceptance
+- Candidate `8896b3d7c5177671c812ff50aa9a7569b9eb14b1`: all three workflows 49204508224, 49204516198, 49204516229 completed/success; eight jobs passed. Four Rust jobs each passed 11 tests, CPU check/build, GPU compile, strict Clippy and Rustfmt. No additional remediation necessary. Both lockfile jobs verified the unchanged SHA. Proposed-merge tree equals candidate; no main merge.
+- Detailed evidence, job links, scope and non-blocking runner warning: [phase001-ci-8896b3d](evidence/phase001-ci-8896b3d.md). T009/T010 PASS for that exact candidate. No claim for a later unexecuted documentation HEAD.
+- Operator UAT and blank report prepared; all actual UAT statuses remain NOT RUN. Phase 002 native forms plan prepared only. T011/T012 pending; no merge/release.
