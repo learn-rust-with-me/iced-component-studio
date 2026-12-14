@@ -1,0 +1,2 @@
+# Agent instructions
+Read README current checkpoint, `.specify/memory/constitution.md` and active feature under `specs/` before changing code. Use official Spec Kit integration when available. Keep public components independent of Gallery state. Reuse JSON design tokens. Prefer native Iced controls and safe Rust. Write regression tests, run exact-head CI and record actual evidence. Never claim tests ran when unavailable. Do not release or publish without user approval. Update README checkpoint after each verified milestone.

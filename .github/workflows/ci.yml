@@ -1,0 +1,69 @@
+name: Component Studio CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lockfile:
+    name: Resolve shared Cargo.lock
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup update stable && rustup default stable
+      - name: Generate initial lockfile only if absent
+        if: hashFiles('Cargo.lock') == ''
+        run: cargo generate-lockfile
+      - name: Record toolchain
+        run: rustc -Vv && cargo -V
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shared-cargo-lock
+          path: Cargo.lock
+          if-no-files-found: error
+  check:
+    name: Validate (${{ matrix.os }})
+    needs: lockfile
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: shared-cargo-lock
+          path: .
+      - name: Linux system dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libfontconfig1-dev libudev-dev
+      - name: Rust toolchain
+        run: rustup update stable && rustup default stable && rustup component add rustfmt clippy
+      - name: Record toolchain and commit
+        shell: bash
+        run: |
+          rustc -Vv
+          cargo -V
+          git rev-parse HEAD
+          if git ls-files --error-unmatch Cargo.lock >/dev/null 2>&1; then
+            git diff --exit-code -- Cargo.lock
+          else
+            echo 'Bootstrap lockfile is not yet committed; foundation acceptance remains pending.'
+          fi
+      - name: Check CPU renderer
+        run: cargo check --locked --workspace --all-targets
+      - name: Test CPU renderer
+        run: cargo test --locked --workspace --all-targets
+      - name: Build gallery executable (CPU)
+        run: cargo build --locked -p component-gallery
+      - name: Check GPU-enabled build
+        run: cargo check --locked --workspace --all-targets --all-features
+      - name: Clippy
+        run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - name: Rust formatting
+        run: cargo fmt --all -- --check

@@ -1,0 +1,20 @@
+# Validation evidence (source package and repository import)
+
+## Executed checks during source-package preparation
+- Parsed all three Cargo TOML manifests; both workspace members exist.
+- Parsed canonical token JSON; required groups, color format and size range checked.
+- Independently calculated base text contrast (token values only): Light 14.68:1; Dark 15.36:1. Both exceed 4.5:1; this does not establish rendered UI accessibility.
+- Parsed workflow YAML and verified Windows/Linux matrix.
+- Verified Spec Kit feature pointer resolves to spec, plan and tasks.
+- Verified eight public component definitions and matching Gallery usage by source inspection.
+- Source package ZIP integrity passed; original Rust source and manifest content preserved in bootstrap ZIP.
+
+## 2026-12-14 repository import
+- Previous repository lookup returned HTTP 404; repository creation was not exposed by the connector. This historical blocker has been resolved: repository ID 1495737430, push permission true, main base commit `2dccb95fe32a3e492c63bb253ad398c0251d95c7`.
+- The supplied bootstrap ZIP is the source for this import. Preserve the existing LICENSE and extend existing gitignore rules rather than discard them. Update README, ROADMAP, BOOTSTRAP, VALIDATION and task checkpoint for repository access.
+- Workflow resolves a single shared Cargo.lock artifact, uses locked checks on both OSes and explicitly builds the CPU gallery executable; includes strict rustfmt and Clippy gates.
+- Current environment has no Cargo or gh executable. No compiler diagnostics obtained locally and no compile fixes verified during import.
+- Official Specify CLI integration and consistency analysis have not been executed.
+- Rust compile, formatting, tests, Clippy, exact-head CI, GPU launch, clipboard runtime and physical Windows/Linux UAT remain unaccepted until evidence is collected. No release before acceptance.
+
+Reference APIs reviewed during source preparation: Iced 0.14.0 docs and official Spec Kit Quickstart. See README and ROADMAP for the next checkpoint.
