@@ -169,7 +169,9 @@ pub fn percent(value: f32) -> f32 {
 fn percentage_heading<'a, M: 'a>(label: String, value: f32) -> Element<'a, M> {
     row![
         text(label).font(EMPHASIS).size(FONT_MD).width(Fill),
-        text(format!("{value:.0}%")).size(FONT_SM).font(Font::MONOSPACE),
+        text(format!("{value:.0}%"))
+            .size(FONT_SM)
+            .font(Font::MONOSPACE),
     ]
     .spacing(SPACE_MD)
     .align_y(iced::alignment::Vertical::Center)
@@ -193,7 +195,10 @@ pub fn range_slider<'a, M: Clone + 'a>(
                 style.rail.border.radius = RADIUS_SM.into();
                 style
             }),
-        row![text("0%").size(FONT_SM).width(Fill), text("100%").size(FONT_SM)],
+        row![
+            text("0%").size(FONT_SM).width(Fill),
+            text("100%").size(FONT_SM)
+        ],
     ]
     .spacing(SPACE_XS)
     .width(Fill)
@@ -215,7 +220,12 @@ pub fn progress<'a, M: 'a>(label: impl Into<String>, value: f32) -> Element<'a, 
                 style.border.radius = RADIUS_MD.into();
                 style
             }),
-        text(if value >= 100.0 { "Complete" } else { "In progress" }).size(FONT_SM),
+        text(if value >= 100.0 {
+            "Complete"
+        } else {
+            "In progress"
+        })
+        .size(FONT_SM),
     ]
     .spacing(SPACE_SM)
     .width(Fill)
@@ -259,14 +269,11 @@ pub fn card<'a, M: 'a>(
 ) -> Element<'a, M> {
     let title: String = title.into();
     let body: Element<'a, M> = body.into();
-    container(
-        column![text(title).font(EMPHASIS).size(FONT_LG), body]
-            .spacing(SPACE_LG),
-    )
-    .padding(SPACE_XL)
-    .width(Fill)
-    .style(panel_style)
-    .into()
+    container(column![text(title).font(EMPHASIS).size(FONT_LG), body].spacing(SPACE_LG))
+        .padding(SPACE_XL)
+        .width(Fill)
+        .style(panel_style)
+        .into()
 }
 
 pub fn alert<'a, M: 'a>(
@@ -298,8 +305,12 @@ mod tests {
     #[test]
     fn percent_is_bounded_and_finite() {
         for (input, expected) in [
-            (-1.0, 0.0), (45.0, 45.0), (150.0, 100.0),
-            (f32::NAN, 0.0), (f32::INFINITY, 0.0), (f32::NEG_INFINITY, 0.0),
+            (-1.0, 0.0),
+            (45.0, 45.0),
+            (150.0, 100.0),
+            (f32::NAN, 0.0),
+            (f32::INFINITY, 0.0),
+            (f32::NEG_INFINITY, 0.0),
         ] {
             assert_eq!(percent(input), expected);
         }
@@ -309,7 +320,11 @@ mod tests {
     fn size_scale_increases() {
         assert!(Size::Small.metrics().0 < Size::Medium.metrics().0);
         assert!(Size::Medium.metrics().0 < Size::Large.metrics().0);
-        assert!(Size::ALL.windows(2).all(|sizes| sizes[0].metrics().1 < sizes[1].metrics().1));
+        assert!(
+            Size::ALL
+                .windows(2)
+                .all(|sizes| sizes[0].metrics().1 < sizes[1].metrics().1)
+        );
         for size in Size::ALL {
             assert!(size.metrics().1 >= 44.0);
         }

@@ -16,11 +16,25 @@ pub fn studio_theme(mode: Mode) -> Theme {
     let (name, colors) = match mode {
         Mode::Light => (
             "Studio Light",
-            [LIGHT_BACKGROUND, LIGHT_TEXT, LIGHT_PRIMARY, LIGHT_SUCCESS, LIGHT_DANGER, LIGHT_WARNING],
+            [
+                LIGHT_BACKGROUND,
+                LIGHT_TEXT,
+                LIGHT_PRIMARY,
+                LIGHT_SUCCESS,
+                LIGHT_DANGER,
+                LIGHT_WARNING,
+            ],
         ),
         Mode::Dark => (
             "Studio Dark",
-            [DARK_BACKGROUND, DARK_TEXT, DARK_PRIMARY, DARK_SUCCESS, DARK_DANGER, DARK_WARNING],
+            [
+                DARK_BACKGROUND,
+                DARK_TEXT,
+                DARK_PRIMARY,
+                DARK_SUCCESS,
+                DARK_DANGER,
+                DARK_WARNING,
+            ],
         ),
     };
     Theme::custom(

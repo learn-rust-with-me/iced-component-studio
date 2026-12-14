@@ -16,7 +16,6 @@ On a machine with Rust stable and native prerequisites, execute:
 
 ```bash
 cargo fmt --all
-cargo generate-lockfile
 cargo check --locked --workspace --all-targets
 cargo test --locked --workspace --all-targets
 cargo build --locked -p component-gallery
@@ -25,7 +24,7 @@ cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
 cargo fmt --all -- --check
 ```
 
-Fix real compiler diagnostics and commit Cargo.lock. If local Rust is unavailable, the first push can generate a shared lockfile through CI; retrieve and review artifact `shared-cargo-lock`, commit it, fix diagnostics from the job logs and rerun CI. A generated-but-uncommitted lockfile is not an acceptance result. The strict rustfmt gate can fail until initial formatting is completed.
+Fix real compiler diagnostics, preserve the committed Cargo.lock unless a justified dependency change is required, and run the strict checks above. The initial verified lockfile was imported from the baseline CI artifact. See docs/VALIDATION.md for the exact artifact and SHA evidence.
 
 ## 3. Acceptance
 

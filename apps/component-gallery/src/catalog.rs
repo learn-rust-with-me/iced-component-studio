@@ -12,7 +12,16 @@ pub enum Component {
 }
 
 impl Component {
-    pub const ALL: [Self; 8] = [Self::Button, Self::TextInput, Self::Checkbox, Self::Slider, Self::Progress, Self::Badge, Self::Card, Self::Alert];
+    pub const ALL: [Self; 8] = [
+        Self::Button,
+        Self::TextInput,
+        Self::Checkbox,
+        Self::Slider,
+        Self::Progress,
+        Self::Badge,
+        Self::Card,
+        Self::Alert,
+    ];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -63,8 +72,18 @@ mod tests {
 
     #[test]
     fn unique_names_and_search() {
-        assert_eq!(Component::ALL.iter().map(|c| c.name()).collect::<HashSet<_>>().len(), 8);
-        assert_eq!(filtered("  BUTTON ").collect::<Vec<_>>(), vec![Component::Button]);
+        assert_eq!(
+            Component::ALL
+                .iter()
+                .map(|c| c.name())
+                .collect::<HashSet<_>>()
+                .len(),
+            8
+        );
+        assert_eq!(
+            filtered("  BUTTON ").collect::<Vec<_>>(),
+            vec![Component::Button]
+        );
         assert_eq!(filtered("feedback").count(), 3);
         assert_eq!(filtered("unknown").count(), 0);
     }

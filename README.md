@@ -7,13 +7,14 @@ Thư viện component Rust + Iced 0.14 dùng lại được và desktop gallery 
 - Phase 001 scope and task checklist: `docs/PHASE-001.md`.
 - Repository: `learn-rust-with-me/iced-component-studio` (public, existing LICENSE retained).
 - Development branch: `001-component-foundation`; base branch: `main`.
-- Checkpoint: `PHASE001_NATIVE_UIUX_UPGRADE — LOCKFILE_FORMAT_AND_CI_PENDING` (2026-12-14).
+- Checkpoint: `PHASE001_NATIVE_UIUX_UPGRADE — LOCKED_CI_ACCEPTANCE_PENDING` (2026-12-14).
 - GitHub repository access verified (ID 1495737430, push permission true). Base commit: `2dccb95fe32a3e492c63bb253ad398c0251d95c7`. Import the Phase 001 bootstrap candidate without changing main or creating a release.
 - T001–T007: source/docs authored and CI configuration prepared; no build acceptance claimed. T008: cancelled (process dependency removed by owner). T009–T012: pending.
 - UI/UX tooling: upstream UI UX Pro Max v2.15.0 pinned as a development-only submodule. Project-local Codex setup and smoke checks are provided; installation, idempotence and searches passed on both OSes at c4e2923. See `docs/UI-UX-PRO-MAX.md`.
 - Exact-head baseline c4e2923: UI UX Tooling Smoke PASS (4/4 jobs); Rust CPU check, tests (8 per runner), build and GPU check PASS, strict Clippy FAIL (unused Theme import), Rustfmt skipped. See `docs/VALIDATION.md`.
 - Native upgrade candidate: tokenized control/layout sizes, indigo accent, native states and explicit status, adaptive gallery panels, editable properties and matching snippets. No new Cargo dependency. Removed unused import; added regression tests.
-- Next: recover the verified shared Cargo.lock and actual Rustfmt output through the read-only temporary handoff workflow; commit both, remove that workflow, and rerun strict Windows/Linux CI. Actual desktop UAT remains required.
+- Cargo.lock: exact verified baseline artifact imported (331 packages; Git blob `2b92afbe98c00d5f8f0e9380ea0f3fcd08a2eeb5`). Read-only handoff run 49204189601 passed; Rustfmt output for all seven Rust source files imported. Temporary handoff workflow removed.
+- Next: verify the final committed lockfile and formatting on strict exact-head Windows/Linux CI, fix any new compiler/Clippy diagnostics, and record evidence. Actual desktop UAT remains required.
 - Do not merge main, create a release or publish crates before acceptance and approval. See `docs/BOOTSTRAP.md`, `docs/VALIDATION.md` and `ROADMAP.md`.
 
 ## Chạy thử
@@ -63,13 +64,13 @@ Trả về `Element<'_, Message>`. Truyền `None` nếu muốn disabled. Dùng 
 
 ```bash
 cargo fmt --all
-cargo check --workspace --all-targets
-cargo test --workspace --all-targets
-cargo check --workspace --all-targets --all-features
-cargo clippy --workspace --all-targets --all-features
+cargo check --locked --workspace --all-targets
+cargo test --locked --workspace --all-targets
+cargo check --locked --workspace --all-targets --all-features
+cargo clippy --locked --workspace --all-targets --all-features
 ```
 
-Chưa có Cargo.lock vì chưa chạy Cargo trong môi trường tạo gói. CI bootstrap tạo lockfile một lần nếu chưa tồn tại, lưu artifact `shared-cargo-lock`, và cả hai hệ điều hành dùng cùng lockfile với `--locked`. Commit Cargo.lock vào nhánh feature, chạy lại CI tại exact HEAD; CI bootstrap chưa đủ điều kiện nghiệm thu khi lockfile chưa được commit. Các gate Clippy và rustfmt nghiêm ngặt; chạy `cargo fmt --all` và xử lý lỗi/cảnh báo trước khi nghiệm thu. Kiểm tra thủ công theo `docs/UAT.md`; không coi compile/CI là UAT. Xem `docs/VALIDATION.md` và `ROADMAP.md`.
+Cargo.lock đã được commit từ artifact được xác minh. CI yêu cầu lockfile được theo dõi bởi Git và cả hai nền tảng kiểm tra cùng một lockfile với `--locked`. Các gate Clippy và rustfmt nghiêm ngặt; chạy `cargo fmt --all` và xử lý lỗi/cảnh báo trước khi nghiệm thu. Kiểm tra thủ công theo `docs/UAT.md`; không coi compile/CI là UAT. Xem `docs/VALIDATION.md` và `ROADMAP.md`.
 
 ## UI UX Pro Max (tùy chọn cho thiết kế)
 

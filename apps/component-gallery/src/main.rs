@@ -8,9 +8,8 @@ use iced::{
     widget::{button, column, container, radio, responsive, row, scrollable, text, text_input},
 };
 use studio_ui::{
-    EMPHASIS, Mode, Size, Variant, action_button, action_style, alert, badge, card,
-    check_field, field_style, input_field, panel_style, progress, range_slider, studio_theme,
-    tokens::*,
+    EMPHASIS, Mode, Size, Variant, action_button, action_style, alert, badge, card, check_field,
+    field_style, input_field, panel_style, progress, range_slider, studio_theme, tokens::*,
 };
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -174,7 +173,11 @@ fn nav_button<'a>(
     message: Message,
 ) -> Element<'a, Message> {
     let label: String = label.into();
-    let label = if selected { format!("Selected: {label}") } else { label };
+    let label = if selected {
+        format!("Selected: {label}")
+    } else {
+        label
+    };
     button(text(label).size(FONT_SM).font(EMPHASIS))
         .width(Fill)
         .padding([SPACE_MD, SPACE_SM])
@@ -219,18 +222,34 @@ fn view(state: &State) -> Element<'_, Message> {
     let workspace = responsive(move |viewport| {
         if wide_layout(viewport.width) {
             row![
-                container(navigation(state)).width(LAYOUT_NAV_WIDTH).height(Fill),
+                container(navigation(state))
+                    .width(LAYOUT_NAV_WIDTH)
+                    .height(Fill),
                 container(preview_panel(state)).width(Fill).height(Fill),
-                container(inspector(state)).width(LAYOUT_INSPECTOR_WIDTH).height(Fill),
+                container(inspector(state))
+                    .width(LAYOUT_INSPECTOR_WIDTH)
+                    .height(Fill),
             ]
             .spacing(SPACE_MD)
             .height(Fill)
             .into()
         } else {
             let tabs = row![
-                nav_button("Catalog", state.pane == Pane::Catalog, Message::ShowPane(Pane::Catalog)),
-                nav_button("Preview", state.pane == Pane::Preview, Message::ShowPane(Pane::Preview)),
-                nav_button("Inspector", state.pane == Pane::Inspector, Message::ShowPane(Pane::Inspector)),
+                nav_button(
+                    "Catalog",
+                    state.pane == Pane::Catalog,
+                    Message::ShowPane(Pane::Catalog)
+                ),
+                nav_button(
+                    "Preview",
+                    state.pane == Pane::Preview,
+                    Message::ShowPane(Pane::Preview)
+                ),
+                nav_button(
+                    "Inspector",
+                    state.pane == Pane::Inspector,
+                    Message::ShowPane(Pane::Inspector)
+                ),
             ]
             .spacing(SPACE_SM);
             let content = match state.pane {
@@ -242,10 +261,16 @@ fn view(state: &State) -> Element<'_, Message> {
         }
     });
     let footer = row![
-        text(format!("{} / {}", state.selected.category(), state.selected.name()))
-            .size(FONT_SM).width(Fill),
+        text(format!(
+            "{} / {}",
+            state.selected.category(),
+            state.selected.name()
+        ))
+        .size(FONT_SM)
+        .width(Fill),
         text("Iced 0.14 · Native widgets").size(FONT_SM),
-    ].spacing(SPACE_SM);
+    ]
+    .spacing(SPACE_SM);
 
     container(column![header, workspace, footer].spacing(SPACE_MD))
         .padding(SPACE_LG)
@@ -258,16 +283,26 @@ fn navigation(state: &State) -> Element<'_, Message> {
     let matches: Vec<_> = filtered(&state.query).collect();
     let mut content = column![
         text("Components").size(FONT_LG).font(EMPHASIS),
-        text(format!("{} of {} components", matches.len(), Component::ALL.len())).size(FONT_SM),
+        text(format!(
+            "{} of {} components",
+            matches.len(),
+            Component::ALL.len()
+        ))
+        .size(FONT_SM),
         text("Search catalog").font(EMPHASIS).size(FONT_SM),
         text_input("Name or category", &state.query)
             .on_input(Message::Query)
             .padding(SPACE_SM)
             .size(FONT_SM)
             .style(field_style),
-    ].spacing(SPACE_SM);
+    ]
+    .spacing(SPACE_SM);
     if !state.query.is_empty() {
-        content = content.push(nav_button("Clear search", false, Message::Query(String::new())));
+        content = content.push(nav_button(
+            "Clear search",
+            false,
+            Message::Query(String::new()),
+        ));
     }
     if matches.is_empty() {
         content = content.push(text("No matches. Try a component name or category.").size(FONT_SM));
@@ -275,8 +310,16 @@ fn navigation(state: &State) -> Element<'_, Message> {
     for category in ["Inputs", "Feedback", "Layout"] {
         if matches.iter().any(|item| item.category() == category) {
             content = content.push(section_heading(category));
-            for item in matches.iter().copied().filter(|item| item.category() == category) {
-                content = content.push(nav_button(item.name(), item == state.selected, Message::Select(item)));
+            for item in matches
+                .iter()
+                .copied()
+                .filter(|item| item.category() == category)
+            {
+                content = content.push(nav_button(
+                    item.name(),
+                    item == state.selected,
+                    Message::Select(item),
+                ));
             }
         }
     }
@@ -289,26 +332,28 @@ fn navigation(state: &State) -> Element<'_, Message> {
 }
 
 fn preview_panel(state: &State) -> Element<'_, Message> {
-    let theme_label = match state.mode { Mode::Light => "Light theme", Mode::Dark => "Dark theme" };
+    let theme_label = match state.mode {
+        Mode::Light => "Light theme",
+        Mode::Dark => "Dark theme",
+    };
     let content = column![
         text(state.selected.category()).size(FONT_SM),
         text(state.selected.name()).size(FONT_XL).font(EMPHASIS),
         text(state.selected.description()).size(FONT_MD),
         section_heading("Live preview"),
-        container(
-            column![
-                preview(state),
-            ].spacing(SPACE_LG)
-        )
-        .padding(SPACE_XL)
-        .width(Fill)
-        .style(panel_style),
+        container(column![preview(state),].spacing(SPACE_LG))
+            .padding(SPACE_XL)
+            .width(Fill)
+            .style(panel_style),
         row![
             badge(theme_label, Variant::Secondary),
             badge("Interactive", Variant::Primary),
-        ].spacing(SPACE_SM),
-        text("Edit properties in the inspector. Preview changes are local to this session.").size(FONT_SM),
-    ].spacing(SPACE_LG);
+        ]
+        .spacing(SPACE_SM),
+        text("Edit properties in the inspector. Preview changes are local to this session.")
+            .size(FONT_SM),
+    ]
+    .spacing(SPACE_LG);
     container(scrollable(content).height(Fill))
         .padding(SPACE_MD)
         .width(Fill)
@@ -325,15 +370,30 @@ fn inspector(state: &State) -> Element<'_, Message> {
     let content = column![
         row![
             text("Properties").size(FONT_LG).font(EMPHASIS).width(Fill),
-            action_button("Reset", Variant::Secondary, Size::Small, Some(Message::Reset)),
-        ].spacing(SPACE_SM).align_y(iced::alignment::Vertical::Center),
+            action_button(
+                "Reset",
+                Variant::Secondary,
+                Size::Small,
+                Some(Message::Reset)
+            ),
+        ]
+        .spacing(SPACE_SM)
+        .align_y(iced::alignment::Vertical::Center),
         properties(state),
         section_heading("Rust usage"),
-        action_button("Copy Rust usage", Variant::Primary, Size::Small, Some(Message::Copy)),
+        action_button(
+            "Copy Rust usage",
+            Variant::Primary,
+            Size::Small,
+            Some(Message::Copy)
+        ),
         text(feedback).size(FONT_SM),
         container(text(snippet(state)).font(Font::MONOSPACE).size(FONT_SM))
-            .padding(SPACE_MD).width(Fill).style(panel_style),
-    ].spacing(SPACE_MD);
+            .padding(SPACE_MD)
+            .width(Fill)
+            .style(panel_style),
+    ]
+    .spacing(SPACE_MD);
     container(scrollable(content).height(Fill))
         .padding(SPACE_MD)
         .width(Fill)
@@ -345,63 +405,150 @@ fn inspector(state: &State) -> Element<'_, Message> {
 fn preview(state: &State) -> Element<'_, Message> {
     match state.selected {
         Component::Button => column![
-            action_button(state.label.clone(), state.variant, state.size, state.enabled.then_some(Message::Clicked)),
-            text(if state.enabled { format!("Pressed {} time(s)", state.clicks) } else { format!("Disabled · {} press(es)", state.clicks) }).size(FONT_SM),
-        ].spacing(SPACE_MD).into(),
-        Component::TextInput => input_field(state.field_label.clone(), &state.placeholder, &state.input, Message::Input),
-        Component::Checkbox => check_field(state.check_label.clone(), state.checked, Message::Checked),
+            action_button(
+                state.label.clone(),
+                state.variant,
+                state.size,
+                state.enabled.then_some(Message::Clicked)
+            ),
+            text(if state.enabled {
+                format!("Pressed {} time(s)", state.clicks)
+            } else {
+                format!("Disabled · {} press(es)", state.clicks)
+            })
+            .size(FONT_SM),
+        ]
+        .spacing(SPACE_MD)
+        .into(),
+        Component::TextInput => input_field(
+            state.field_label.clone(),
+            &state.placeholder,
+            &state.input,
+            Message::Input,
+        ),
+        Component::Checkbox => {
+            check_field(state.check_label.clone(), state.checked, Message::Checked)
+        }
         Component::Slider => range_slider(state.range_label.clone(), state.value, Message::Value),
         Component::Progress => progress(state.progress_label.clone(), state.value),
         Component::Badge => badge(state.label.clone(), state.variant),
-        Component::Card => card(state.card_title.clone(), text(state.card_body.clone()).size(FONT_MD)),
-        Component::Alert => alert(state.label.clone(), state.alert_detail.clone(), state.variant),
+        Component::Card => card(
+            state.card_title.clone(),
+            text(state.card_body.clone()).size(FONT_MD),
+        ),
+        Component::Alert => alert(
+            state.label.clone(),
+            state.alert_detail.clone(),
+            state.variant,
+        ),
     }
 }
 
 fn properties(state: &State) -> Element<'_, Message> {
     let mut controls = column![].spacing(SPACE_MD);
-    if matches!(state.selected, Component::Button | Component::Badge | Component::Alert) {
-        controls = controls.push(input_field("Label", "Component label", &state.label, Message::Label));
+    if matches!(
+        state.selected,
+        Component::Button | Component::Badge | Component::Alert
+    ) {
+        controls = controls.push(input_field(
+            "Label",
+            "Component label",
+            &state.label,
+            Message::Label,
+        ));
         controls = controls.push(section_heading("Variant"));
         for variant in Variant::ALL {
-            controls = controls.push(radio(variant.label(), variant, Some(state.variant), Message::Variant));
+            controls = controls.push(radio(
+                variant.label(),
+                variant,
+                Some(state.variant),
+                Message::Variant,
+            ));
         }
     }
     match state.selected {
         Component::Button => {
             controls = controls.push(section_heading("Size"));
             for size in Size::ALL {
-                controls = controls.push(radio(size.label(), size, Some(state.size), Message::Size));
+                controls =
+                    controls.push(radio(size.label(), size, Some(state.size), Message::Size));
             }
             controls = controls.push(check_field("Enabled", state.enabled, Message::Enabled));
         }
         Component::TextInput => {
             controls = controls
-                .push(input_field("Field label", "Visible label", &state.field_label, Message::FieldLabel))
-                .push(input_field("Placeholder", "Hint text", &state.placeholder, Message::Placeholder))
-                .push(input_field("Value", "Current value", &state.input, Message::Input));
+                .push(input_field(
+                    "Field label",
+                    "Visible label",
+                    &state.field_label,
+                    Message::FieldLabel,
+                ))
+                .push(input_field(
+                    "Placeholder",
+                    "Hint text",
+                    &state.placeholder,
+                    Message::Placeholder,
+                ))
+                .push(input_field(
+                    "Value",
+                    "Current value",
+                    &state.input,
+                    Message::Input,
+                ));
         }
         Component::Checkbox => {
             controls = controls
-                .push(input_field("Label", "Checkbox label", &state.check_label, Message::CheckLabel))
+                .push(input_field(
+                    "Label",
+                    "Checkbox label",
+                    &state.check_label,
+                    Message::CheckLabel,
+                ))
                 .push(check_field("Checked", state.checked, Message::Checked));
         }
         Component::Slider => {
             controls = controls
-                .push(input_field("Label", "Slider label", &state.range_label, Message::RangeLabel))
+                .push(input_field(
+                    "Label",
+                    "Slider label",
+                    &state.range_label,
+                    Message::RangeLabel,
+                ))
                 .push(range_slider("Value", state.value, Message::Value));
         }
         Component::Progress => {
             controls = controls
-                .push(input_field("Label", "Progress label", &state.progress_label, Message::ProgressLabel))
+                .push(input_field(
+                    "Label",
+                    "Progress label",
+                    &state.progress_label,
+                    Message::ProgressLabel,
+                ))
                 .push(range_slider("Value", state.value, Message::Value));
         }
         Component::Card => {
             controls = controls
-                .push(input_field("Title", "Card heading", &state.card_title, Message::CardTitle))
-                .push(input_field("Body", "Card content", &state.card_body, Message::CardBody));
+                .push(input_field(
+                    "Title",
+                    "Card heading",
+                    &state.card_title,
+                    Message::CardTitle,
+                ))
+                .push(input_field(
+                    "Body",
+                    "Card content",
+                    &state.card_body,
+                    Message::CardBody,
+                ));
         }
-        Component::Alert => controls = controls.push(input_field("Detail", "Alert message", &state.alert_detail, Message::AlertDetail)),
+        Component::Alert => {
+            controls = controls.push(input_field(
+                "Detail",
+                "Alert message",
+                &state.alert_detail,
+                Message::AlertDetail,
+            ))
+        }
         Component::Badge => {}
     }
     controls.into()
@@ -411,14 +558,42 @@ fn snippet(state: &State) -> String {
     let label = format!("{:?}", state.label);
     let variant = format!("Variant::{:?}", state.variant);
     match state.selected {
-        Component::Button => format!("use studio_ui::{{action_button, Size, Variant}};\n\naction_button(\n    {label},\n    {variant},\n    Size::{:?},\n    {},\n)", state.size, if state.enabled { "Some(Message::Clicked)" } else { "None" }),
-        Component::TextInput => format!("use studio_ui::input_field;\n\ninput_field(\n    {:?}, {:?},\n    &state.input, Message::Input,\n)", state.field_label, state.placeholder),
-        Component::Checkbox => format!("use studio_ui::check_field;\n\ncheck_field(\n    {:?}, state.checked,\n    Message::Checked,\n)", state.check_label),
-        Component::Slider => format!("use studio_ui::range_slider;\n\nrange_slider(\n    {:?}, state.value, Message::Value,\n)", state.range_label),
-        Component::Progress => format!("use studio_ui::progress;\n\nprogress({:?}, {:?})", state.progress_label, state.value),
-        Component::Badge => format!("use studio_ui::{{badge, Variant}};\n\nbadge({label}, {variant})"),
-        Component::Card => format!("use iced::widget::text;\nuse studio_ui::card;\n\ncard({:?}, text({:?}).size(studio_ui::tokens::FONT_MD))", state.card_title, state.card_body),
-        Component::Alert => format!("use studio_ui::{{alert, Variant}};\n\nalert(\n    {label},\n    {:?},\n    {variant},\n)", state.alert_detail),
+        Component::Button => format!(
+            "use studio_ui::{{action_button, Size, Variant}};\n\naction_button(\n    {label},\n    {variant},\n    Size::{:?},\n    {},\n)",
+            state.size,
+            if state.enabled {
+                "Some(Message::Clicked)"
+            } else {
+                "None"
+            }
+        ),
+        Component::TextInput => format!(
+            "use studio_ui::input_field;\n\ninput_field(\n    {:?}, {:?},\n    &state.input, Message::Input,\n)",
+            state.field_label, state.placeholder
+        ),
+        Component::Checkbox => format!(
+            "use studio_ui::check_field;\n\ncheck_field(\n    {:?}, state.checked,\n    Message::Checked,\n)",
+            state.check_label
+        ),
+        Component::Slider => format!(
+            "use studio_ui::range_slider;\n\nrange_slider(\n    {:?}, state.value, Message::Value,\n)",
+            state.range_label
+        ),
+        Component::Progress => format!(
+            "use studio_ui::progress;\n\nprogress({:?}, {:?})",
+            state.progress_label, state.value
+        ),
+        Component::Badge => {
+            format!("use studio_ui::{{badge, Variant}};\n\nbadge({label}, {variant})")
+        }
+        Component::Card => format!(
+            "use iced::widget::text;\nuse studio_ui::card;\n\ncard({:?}, text({:?}).size(studio_ui::tokens::FONT_MD))",
+            state.card_title, state.card_body
+        ),
+        Component::Alert => format!(
+            "use studio_ui::{{alert, Variant}};\n\nalert(\n    {label},\n    {:?},\n    {variant},\n)",
+            state.alert_detail
+        ),
     }
 }
 

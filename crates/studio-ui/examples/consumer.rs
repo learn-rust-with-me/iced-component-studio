@@ -1,4 +1,7 @@
-use iced::{Element, widget::{column, text}};
+use iced::{
+    Element,
+    widget::{column, text},
+};
 use studio_ui::{Mode, Size, Variant, action_button, card, check_field, studio_theme};
 
 #[derive(Default)]
@@ -32,9 +35,18 @@ fn update(state: &mut State, message: Message) {
 }
 
 fn view(state: &State) -> Element<'_, Message> {
-    card("Consumer example", column![
-        check_field("Enable action", state.enabled, Message::Toggle),
-        action_button("Save", Variant::Primary, Size::Medium, state.enabled.then_some(Message::Clicked)),
-        text(format!("Clicks: {}", state.clicks)),
-    ].spacing(12))
+    card(
+        "Consumer example",
+        column![
+            check_field("Enable action", state.enabled, Message::Toggle),
+            action_button(
+                "Save",
+                Variant::Primary,
+                Size::Medium,
+                state.enabled.then_some(Message::Clicked)
+            ),
+            text(format!("Clicks: {}", state.clicks)),
+        ]
+        .spacing(12),
+    )
 }

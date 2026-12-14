@@ -11,8 +11,29 @@ fn main() {
         ("space", &["xs", "sm", "md", "lg", "xl"][..]),
         ("radius", &["sm", "md", "lg"][..]),
         ("font", &["sm", "md", "lg", "xl"][..]),
-        ("control", &["button_sm", "button_md", "button_lg", "checkbox", "slider", "progress"][..]),
-        ("layout", &["nav_width", "inspector_width", "wide_min", "window_width", "window_height", "min_width", "min_height"][..]),
+        (
+            "control",
+            &[
+                "button_sm",
+                "button_md",
+                "button_lg",
+                "checkbox",
+                "slider",
+                "progress",
+            ][..],
+        ),
+        (
+            "layout",
+            &[
+                "nav_width",
+                "inspector_width",
+                "wide_min",
+                "window_width",
+                "window_height",
+                "min_width",
+                "min_height",
+            ][..],
+        ),
     ] {
         for name in names {
             let value = tokens[group][*name].as_u64().expect("integer token");
@@ -27,7 +48,14 @@ fn main() {
         }
     }
     for group in ["light", "dark"] {
-        for name in ["background", "text", "primary", "success", "danger", "warning"] {
+        for name in [
+            "background",
+            "text",
+            "primary",
+            "success",
+            "danger",
+            "warning",
+        ] {
             let hex = tokens[group][name].as_str().expect("hex color token");
             let rgb = hex.strip_prefix('#').expect("#RRGGBB color");
             assert_eq!(rgb.len(), 6);

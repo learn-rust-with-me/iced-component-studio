@@ -43,7 +43,7 @@ Source implementation candidate (checked means file authored, NOT acceptance):
 
 Acceptance gates (must be executed; no fabricated PASS):
 - T008 — Cancelled by owner; process tooling no longer required.
-- [ ] T009 Generate Cargo.lock, format, compile, test, clippy, fix failures, commit lockfile; CI already configured to use --locked.
+- [ ] T009 Verify compile, test, Clippy, and Rustfmt on committed candidate; verified Cargo.lock and runner-formatted Rust blobs imported; strict CI now requires --locked.
 - [ ] T010 Run exact-head Windows/Linux CI on a committed Cargo.lock with CPU tests and GPU compile checks.
 - [ ] T011 Perform desktop UAT incl. clipboard, all variants, keyboard/focus and Vietnamese IME on both systems.
 - [ ] T012 Record evidence, review acceptance checklist and approve v0.1 acceptance; no release before approval.
