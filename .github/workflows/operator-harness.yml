@@ -119,57 +119,8 @@ jobs:
           if (-not $rootLine) { throw 'Missing evidence path' }
           $evidence = Join-Path ($rootLine.Substring(9)) 'evidence'
           "evidence=$evidence" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          foreach ($marker in '^mode=build-only
-          foreach ($phase in 'before','after') {
-            if ((Get-Content (Join-Path $evidence "head-$phase.txt")) -ne '8896b3d7c5177671c812ff50aa9a7569b9eb14b1') { throw 'Wrong SHA' }
-            if (-not (Select-String -Path (Join-Path $evidence "lock-$phase.sha256") -SimpleMatch 'ada45c95a6bdaa1098632bdaaeba887a5f2e0573e63f9541c4b98c65c0ac4b0f')) { throw 'Wrong lock hash' }
-            if ((Get-Item (Join-Path $evidence "git-status-$phase.txt")).Length -ne 0) { throw 'Dirty candidate' }
-          }
-          foreach ($step in 'build-cpu','build-consumer','build-gpu') {
-            if (-not (Select-String -Path (Join-Path $evidence 'commands.tsv') -Pattern "^$step\s+0$")) { throw "Missing successful build $step" }
-          }
-          foreach ($hash in 'gallery-cpu','consumer-cpu','gallery-wgpu') {
-            if (-not (Select-String -Path (Join-Path $evidence "$hash.sha256") -Pattern '^[a-f0-9]{64}\s')) { throw "Missing binary digest $hash" }
-          }
-          if (@(Select-String -Path (Join-Path $evidence 'UAT-REPORT.md') -Pattern '^\| U[0-9][0-9] \| NOT RUN \|').Count -ne 10) { throw 'Manual statuses changed' }
-          foreach ($launch in 'gallery-cpu','consumer-cpu','gallery-wgpu') {
-            if (Test-Path (Join-Path $evidence "$launch.log")) { throw 'Unexpected desktop launch' }
-          }
-          git diff --exit-code
-          if ($LASTEXITCODE -ne 0) { throw 'Tracked source changed' }
-      - name: Upload build-only evidence (not UAT)
-        uses: actions/upload-artifact@v4
-        with:
-          name: operator-harness-windows-build-only
-          path: ${{ steps.harness.outputs.evidence }}
-          if-no-files-found: error
-,'^harness_exit=0
-          foreach ($phase in 'before','after') {
-            if ((Get-Content (Join-Path $evidence "head-$phase.txt")) -ne '8896b3d7c5177671c812ff50aa9a7569b9eb14b1') { throw 'Wrong SHA' }
-            if (-not (Select-String -Path (Join-Path $evidence "lock-$phase.sha256") -SimpleMatch 'ada45c95a6bdaa1098632bdaaeba887a5f2e0573e63f9541c4b98c65c0ac4b0f')) { throw 'Wrong lock hash' }
-            if ((Get-Item (Join-Path $evidence "git-status-$phase.txt")).Length -ne 0) { throw 'Dirty candidate' }
-          }
-          foreach ($step in 'build-cpu','build-consumer','build-gpu') {
-            if (-not (Select-String -Path (Join-Path $evidence 'commands.tsv') -Pattern "^$step\s+0$")) { throw "Missing successful build $step" }
-          }
-          foreach ($hash in 'gallery-cpu','consumer-cpu','gallery-wgpu') {
-            if (-not (Select-String -Path (Join-Path $evidence "$hash.sha256") -Pattern '^[a-f0-9]{64}\s')) { throw "Missing binary digest $hash" }
-          }
-          if (@(Select-String -Path (Join-Path $evidence 'UAT-REPORT.md') -Pattern '^\| U[0-9][0-9] \| NOT RUN \|').Count -ne 10) { throw 'Manual statuses changed' }
-          foreach ($launch in 'gallery-cpu','consumer-cpu','gallery-wgpu') {
-            if (Test-Path (Join-Path $evidence "$launch.log")) { throw 'Unexpected desktop launch' }
-          }
-          git diff --exit-code
-          if ($LASTEXITCODE -ne 0) { throw 'Tracked source changed' }
-      - name: Upload build-only evidence (not UAT)
-        uses: actions/upload-artifact@v4
-        with:
-          name: operator-harness-windows-build-only
-          path: ${{ steps.harness.outputs.evidence }}
-          if-no-files-found: error
-) {
-            if (-not (Select-String -Path (Join-Path $evidence 'session.txt') -Pattern $marker)) { throw 'Missing build-only result' }
-          }
+          $session = Get-Content (Join-Path $evidence 'session.txt')
+          if ($session -notcontains 'mode=build-only' -or $session -notcontains 'harness_exit=0') { throw 'Missing build-only result' }
           foreach ($phase in 'before','after') {
             if ((Get-Content (Join-Path $evidence "head-$phase.txt")) -ne '8896b3d7c5177671c812ff50aa9a7569b9eb14b1') { throw 'Wrong SHA' }
             if (-not (Select-String -Path (Join-Path $evidence "lock-$phase.sha256") -SimpleMatch 'ada45c95a6bdaa1098632bdaaeba887a5f2e0573e63f9541c4b98c65c0ac4b0f')) { throw 'Wrong lock hash' }

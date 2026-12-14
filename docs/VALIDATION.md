@@ -50,3 +50,5 @@ Reference APIs reviewed during source preparation: Iced 0.14.0 docs. See README 
 ## Operator handoff revalidation
 - Exact-head b72ea46: 3/3 workflows, 8/8 jobs PASS (44 unit test executions). Proposed-merge tree identical. See [operator handoff evidence](evidence/phase001-operator-handoff-b72ea46.md).
 - New native shell operator harnesses collect actual build/launch logs and hashes; separate CI build-only validation pending. No actual Windows/Linux desktop run, operator interaction or UAT PASS claimed. Candidate 8896b3d and Cargo.lock preserved.
+
+- First operator harness workflow run 49206251300 at b345e9d failed before job creation: malformed duplicate PowerShell block in generated YAML. Repaired only the workflow and recorded this failure; validation remains pending until real jobs run.
