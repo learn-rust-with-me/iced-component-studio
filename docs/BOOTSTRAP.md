@@ -1,7 +1,7 @@
 # Repository bootstrap and Phase 001 handoff
 
 Target: `learn-rust-with-me/iced-component-studio`.
-Checkpoint: `PHASE001_SOURCE_IMPORT — CI_AND_SPEC_KIT_ACCEPTANCE_PENDING` (2026-12-14).
+Checkpoint: `PHASE001_SOURCE_IMPORTED — CI_ACCEPTANCE_PENDING` (2026-12-14).
 
 ## 1. Repository bootstrap resolved
 
@@ -10,9 +10,9 @@ Checkpoint: `PHASE001_SOURCE_IMPORT — CI_AND_SPEC_KIT_ACCEPTANCE_PENDING` (202
 - Retain existing LICENSE and gitignore rules. Import candidate on feature branch `001-component-foundation`.
 - Do not force push, merge, create a release or publish to crates.io. Use a draft PR if base and head are verified.
 
-## 2. Official Spec Kit + local validation
+## 2. Local validation
 
-Follow the Codex section in README.md and official installation guide https://github.github.com/spec-kit/installation.html . Commit or back up the existing candidate before `specify init --here --force`, inspect changes and retain the existing feature specifications and constitution. Record installed version and analysis output. On a machine with Rust stable and native prerequisites:
+On a machine with Rust stable and native prerequisites, execute:
 
 ```bash
 cargo fmt --all
@@ -29,4 +29,4 @@ Fix real compiler diagnostics and commit Cargo.lock. If local Rust is unavailabl
 
 ## 3. Acceptance
 
-Verify exact-head workflow and jobs on both Windows and Linux, CPU build/test, GPU compile, Clippy, rustfmt, committed Cargo.lock. Record run URLs and HEAD SHA. GPU compile is not GPU runtime acceptance. Perform physical desktop UAT (`docs/UAT.md`) and record real evidence; run Spec Kit converge and request approval. Never mark unexecuted tests PASS.
+Verify exact-head workflow and jobs on both Windows and Linux, CPU build/test, GPU compile, Clippy, rustfmt, committed Cargo.lock. Record run URLs and HEAD SHA. GPU compile is not GPU runtime acceptance. Perform physical desktop UAT (`docs/UAT.md`) and record real evidence; review the Phase 001 checklist and request approval. Never mark unexecuted tests PASS.

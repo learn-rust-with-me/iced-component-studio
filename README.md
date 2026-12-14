@@ -4,13 +4,13 @@ Thư viện component Rust + Iced 0.14 dùng lại được và desktop gallery 
 
 ## CURRENT DEVELOPMENT PLAN
 
-- Active feature: `specs/001-component-foundation`.
+- Phase 001 scope and task checklist: `docs/PHASE-001.md`.
 - Repository: `learn-rust-with-me/iced-component-studio` (public, existing LICENSE retained).
 - Development branch: `001-component-foundation`; base branch: `main`.
-- Checkpoint: `PHASE001_SOURCE_IMPORT — CI_AND_SPEC_KIT_ACCEPTANCE_PENDING` (2026-12-14).
+- Checkpoint: `PHASE001_SOURCE_IMPORTED — CI_ACCEPTANCE_PENDING` (2026-12-14).
 - GitHub repository access verified (ID 1495737430, push permission true). Base commit: `2dccb95fe32a3e492c63bb253ad398c0251d95c7`. Import the Phase 001 bootstrap candidate without changing main or creating a release.
-- T001–T007: source/docs authored and CI configuration prepared; no build acceptance claimed. T008–T012: pending.
-- Next: inspect exact-head CI for the import commit, obtain compiler diagnostics and shared Cargo.lock artifact, fix source/formatting, commit Cargo.lock and rerun Windows/Linux CI. Initialize official Spec Kit (Codex), record version and run consistency analysis. Perform actual desktop UAT before acceptance.
+- T001–T007: source/docs authored and CI configuration prepared; no build acceptance claimed. T008: cancelled (process dependency removed by owner). T009–T012: pending.
+- Next: inspect exact-head CI for the import commit, obtain compiler diagnostics and shared Cargo.lock artifact, fix source/formatting, commit Cargo.lock and rerun Windows/Linux CI. Perform actual desktop UAT before acceptance.
 - Do not merge main, create a release or publish crates before acceptance and approval. See `docs/BOOTSTRAP.md`, `docs/VALIDATION.md` and `ROADMAP.md`.
 
 ## Chạy thử
@@ -52,28 +52,9 @@ action_button("Save", Variant::Primary, Size::Medium, Some(Message::Save))
 
 Trả về `Element<'_, Message>`. Truyền `None` nếu muốn disabled. Dùng `studio_theme(Mode::Light)` hoặc `Mode::Dark` trong application builder. Gallery hỗ trợ sao chép snippet; snippets là biểu thức dùng bên trong view, không phải một chương trình độc lập. Xem ví dụ hoàn chỉnh trong `crates/studio-ui/examples/consumer.rs`.
 
-## Spec Kit (Codex CLI)
+## Quy trình phát triển
 
-Các tài liệu SDD được soạn theo cấu trúc Spec Kit, nhưng CLI chính thức chưa được cài/chạy trong môi trường tạo ZIP. Sao lưu các file `.specify/` hiện có trước khi bootstrap để tránh ghi đè constitution và feature state. Cài `uv`, sau đó chạy từ thư mục dự án:
-
-```bash
-uv tool install specify-cli
-specify version
-specify init --here --force --non-interactive --integration codex --integration-options="--skills"
-specify check
-```
-
-Khôi phục constitution/feature state nếu bootstrap thay đổi, xác minh `specify check` và active feature. Nếu phiên bản CLI sử dụng option khác, kiểm tra `specify init --help`. Trong Codex, chạy các skill theo thứ tự, đọc và giữ nguyên yêu cầu trước khi implement:
-
-1. `$speckit-constitution` (review constitution đã soạn)
-2. `$speckit-specify` (review feature 001)
-3. `$speckit-plan`
-4. `$speckit-tasks`
-5. `$speckit-analyze`
-6. `$speckit-implement` (hoàn thiện các task chưa nghiệm thu)
-7. `$speckit-converge`
-
-Tài liệu chính thức: https://github.github.com/spec-kit/quickstart.html
+Đọc checkpoint, chọn công việc tiếp theo trong ROADMAP, sửa mã Rust, thêm hoặc cập nhật test, chạy CI và ghi nhận kết quả thực tế. Không cần công cụ quản lý spec riêng. Dùng `docs/PHASE-001.md` làm checklist yêu cầu và nghiệm thu.
 
 ## Kiểm thử và nghiệm thu
 

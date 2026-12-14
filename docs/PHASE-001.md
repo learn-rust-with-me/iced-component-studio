@@ -1,5 +1,5 @@
-# Feature Specification: Reusable Component Foundation
-**Feature**: 001-component-foundation | **Status**: implementation candidate, not accepted
+# Phase 001 — Component Foundation
+**Phase**: 001-component-foundation | **Status**: implementation candidate, not accepted
 
 ## User stories
 - US1 (P1): As a Rust developer, I can import eight reusable controls in a separate Iced app without importing the Gallery.
@@ -29,3 +29,22 @@
 
 ## Scope decisions
 Local-first, no database, no web UI, no drag/drop builder, no code-file export beyond snippets, no external publishing, no screen-reader conformance claim. Initial supported preview target: desktop window 1180 x 760 or larger; compact layout is a later feature.
+
+## Development checklist
+Source implementation candidate (checked means file authored, NOT acceptance):
+- [x] T001 Establish Cargo workspace and two packages (FR-001, FR-009).
+- [x] T002 Define canonical design tokens, token generator and themes (FR-006).
+- [x] T003 Implement 8 generic-message components and numeric bounds (FR-001/002/007).
+- [x] T004 Implement catalog/search, preview and property controls (FR-003/004).
+- [x] T005 Implement snippets, clipboard and reset (FR-005/008).
+- [x] T006 Author unit tests and consumer example (AC-01–06).
+- [x] T007 Author shared-lockfile CI and UAT checklist (AC-07).
+
+Acceptance gates (must be executed; no fabricated PASS):
+- T008 — Cancelled by owner; process tooling no longer required.
+- [ ] T009 Generate Cargo.lock, format, compile, test, clippy, fix failures, commit lockfile; CI already configured to use --locked.
+- [ ] T010 Run exact-head Windows/Linux CI on a committed Cargo.lock with CPU tests and GPU compile checks.
+- [ ] T011 Perform desktop UAT incl. clipboard, all variants, keyboard/focus and Vietnamese IME on both systems.
+- [ ] T012 Record evidence, review acceptance checklist and approve v0.1 acceptance; no release before approval.
+
+Repository creation and access blocker resolved on 2026-12-14. Import candidate on feature branch; T009–T012 remain pending. See `docs/BOOTSTRAP.md`.
