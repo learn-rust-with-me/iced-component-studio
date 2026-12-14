@@ -45,7 +45,7 @@ Acceptance gates (must be executed; no fabricated PASS):
 - T008 — Cancelled by owner; process tooling no longer required.
 - [x] T009 Compile, test, Clippy, Rustfmt and committed locked graph: PASS at candidate 8896b3d.
 - [x] T010 Exact-head Windows/Linux CI and identical proposed-merge tree: PASS (3/3 workflows, 8/8 jobs).
-- [ ] T011 Perform desktop UAT incl. clipboard, all variants, keyboard/focus and Vietnamese IME on both systems.
+- [ ] T011 Perform desktop UAT incl. clipboard, all variants, keyboard/focus and Vietnamese IME on both systems. One-command operator harness prepared; build-only CI does not close this gate.
 - [ ] T012 Record evidence, review acceptance checklist and approve v0.1 acceptance; no release before approval.
 
 Repository creation and access blocker resolved on 2026-12-14. Import candidate on feature branch; T009/T010 accepted for candidate 8896b3d. T011/T012 remain pending. See [CI evidence](evidence/phase001-ci-8896b3d.md), [operator UAT](UAT.md) and [Phase 002 plan](PHASE-002.md).

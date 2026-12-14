@@ -1,6 +1,6 @@
 # Phase 001 operator report — BLANK TEMPLATE
 
-Copy this file outside the repo for each machine; fill only after actual execution. Do not commit personal information or raw clipboard content. All initial statuses are NOT RUN.
+Copy this file outside the repo for each machine; fill only after actual execution. Do not commit personal information or raw clipboard content. All initial statuses are NOT RUN. The operator harness copies this template into its evidence directory; auto-collected logs and hashes are separate from human observations. Build-only/preflight-only cannot establish any manual result.
 
 - Candidate Git SHA:
 - Cargo.lock SHA-256 (before/after):

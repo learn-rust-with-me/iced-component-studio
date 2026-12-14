@@ -46,3 +46,7 @@ Reference APIs reviewed during source preparation: Iced 0.14.0 docs. See README 
 - Candidate `8896b3d7c5177671c812ff50aa9a7569b9eb14b1`: all three workflows 49204508224, 49204516198, 49204516229 completed/success; eight jobs passed. Four Rust jobs each passed 11 tests, CPU check/build, GPU compile, strict Clippy and Rustfmt. No additional remediation necessary. Both lockfile jobs verified the unchanged SHA. Proposed-merge tree equals candidate; no main merge.
 - Detailed evidence, job links, scope and non-blocking runner warning: [phase001-ci-8896b3d](evidence/phase001-ci-8896b3d.md). T009/T010 PASS for that exact candidate. No claim for a later unexecuted documentation HEAD.
 - Operator UAT and blank report prepared; all actual UAT statuses remain NOT RUN. Phase 002 native forms plan prepared only. T011/T012 pending; no merge/release.
+
+## Operator handoff revalidation
+- Exact-head b72ea46: 3/3 workflows, 8/8 jobs PASS (44 unit test executions). Proposed-merge tree identical. See [operator handoff evidence](evidence/phase001-operator-handoff-b72ea46.md).
+- New native shell operator harnesses collect actual build/launch logs and hashes; separate CI build-only validation pending. No actual Windows/Linux desktop run, operator interaction or UAT PASS claimed. Candidate 8896b3d and Cargo.lock preserved.

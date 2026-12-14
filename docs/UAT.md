@@ -3,7 +3,29 @@
 **Candidate:** `8896b3d7c5177671c812ff50aa9a7569b9eb14b1` (check the README accepted-candidate pointer before executing if a newer source fix supersedes this candidate).
 **Status:** NOT RUN on Windows and Linux. This document and the blank report are preparation, not runtime evidence. A CI pass or a screenshot alone is not a desktop pass.
 
-## 1. Prerequisites and exact source
+## One-command operator harness (recommended)
+
+From an updated checkout of branch `001-component-foundation` containing the harness, with Git and Rust via rustup and native build prerequisites already installed (see README):
+
+Windows PowerShell:
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\uat-windows.ps1
+```
+
+Linux graphical desktop:
+```bash
+bash scripts/uat-linux.sh
+```
+
+Add `-Gpu` (Windows) or `--gpu` (Linux) only on a GPU-capable machine to include forced WGPU launch. The process-scoped Windows execution-policy argument does not change machine policy. Read the manual matrix below before launching; complete Gallery cases, close Gallery, then complete Consumer and close it. GPU mode additionally opens the GPU Gallery. The harness prints `UAT_ROOT` and evidence directory, creates a separate local clone at the fixed accepted SHA, installs the pinned Rust toolchain if needed (requires network and disk), builds with `--locked`, records executable hashes, system metadata and per-command logs/exit codes, and preserves before/after SHA and tracked status. It never switches or modifies your development checkout. It does not install system packages, run as administrator, initialize the optional UI UX submodule, collect private clipboard contents, take screenshots, upload anything, or mark UAT PASS. If the candidate is missing from a shallow checkout, fetch full history first (`git fetch --unshallow` when appropriate). If prerequisites fail, retain the logs and stop.
+
+The `evidence` directory contains `session.txt`, `commands.tsv`, `system.txt`, before/after source/lock checks, build and runtime logs, executable digests, and `UAT-REPORT.md` copied from the blank template. The CPU Gallery hash is recorded before the optional GPU build may replace its executable. Complete the report and add sanitized screenshots/measurements after actual testing. Copy only the evidence folder to a persistent location before cleaning the temp directory; do not send the candidate checkout, target folder, or private log data. Temporary build output can be large. A failed or interrupted run may lack after-checks; do not treat that as successful integrity verification. Build exit 0 or harness exit 0 alone is not UAT PASS.
+
+For development and CI, use `-PreflightOnly` / `--preflight-only` for source checks, or `-BuildOnly` / `--build-only` for actual builds without launching any application. These modes must leave all ten manual cases NOT RUN. The separate Operator Harness Validation workflow tests the missing-candidate guard and actual CPU/consumer/WGPU builds on both OSes without simulating a human.
+
+The detailed manual commands below remain available for troubleshooting and individual case reruns.
+
+## 1. Prerequisites and exact source (manual alternative)
 
 Use a fresh checkout on a real Windows desktop and a real Linux desktop (X11 or Wayland). An SSH-only/headless server can build but cannot complete this UAT. Install Git, Rust via rustup, and Windows MSVC C++ Build Tools or Linux native dependencies from README. The reference CI toolchain is 1.100.1; record any difference. UI UX Pro Max/Python is optional for developers and unnecessary for running the app. Keep all logs and screenshots outside the repository. Do not enter private documents, credentials or personal clipboard contents.
 
