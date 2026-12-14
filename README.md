@@ -7,11 +7,13 @@ Thư viện component Rust + Iced 0.14 dùng lại được và desktop gallery 
 - Phase 001 scope and task checklist: `docs/PHASE-001.md`.
 - Repository: `learn-rust-with-me/iced-component-studio` (public, existing LICENSE retained).
 - Development branch: `001-component-foundation`; base branch: `main`.
-- Checkpoint: `PHASE001_UIUX_TOOLING_ADDED — CI_ACCEPTANCE_PENDING` (2026-12-14).
+- Checkpoint: `PHASE001_NATIVE_UIUX_UPGRADE — LOCKFILE_FORMAT_AND_CI_PENDING` (2026-12-14).
 - GitHub repository access verified (ID 1495737430, push permission true). Base commit: `2dccb95fe32a3e492c63bb253ad398c0251d95c7`. Import the Phase 001 bootstrap candidate without changing main or creating a release.
 - T001–T007: source/docs authored and CI configuration prepared; no build acceptance claimed. T008: cancelled (process dependency removed by owner). T009–T012: pending.
-- UI/UX tooling: upstream UI UX Pro Max v2.15.0 pinned as a development-only submodule. Project-local Codex setup and smoke checks are provided; installation/search execution pending CI evidence. See `docs/UI-UX-PRO-MAX.md`.
-- Next: inspect exact-head CI for the current commit, obtain compiler diagnostics and shared Cargo.lock artifact, fix source/formatting, commit Cargo.lock and rerun Windows/Linux CI. Perform actual desktop UAT before acceptance.
+- UI/UX tooling: upstream UI UX Pro Max v2.15.0 pinned as a development-only submodule. Project-local Codex setup and smoke checks are provided; installation, idempotence and searches passed on both OSes at c4e2923. See `docs/UI-UX-PRO-MAX.md`.
+- Exact-head baseline c4e2923: UI UX Tooling Smoke PASS (4/4 jobs); Rust CPU check, tests (8 per runner), build and GPU check PASS, strict Clippy FAIL (unused Theme import), Rustfmt skipped. See `docs/VALIDATION.md`.
+- Native upgrade candidate: tokenized control/layout sizes, indigo accent, native states and explicit status, adaptive gallery panels, editable properties and matching snippets. No new Cargo dependency. Removed unused import; added regression tests.
+- Next: recover the verified shared Cargo.lock and actual Rustfmt output through the read-only temporary handoff workflow; commit both, remove that workflow, and rerun strict Windows/Linux CI. Actual desktop UAT remains required.
 - Do not merge main, create a release or publish crates before acceptance and approval. See `docs/BOOTSTRAP.md`, `docs/VALIDATION.md` and `ROADMAP.md`.
 
 ## Chạy thử

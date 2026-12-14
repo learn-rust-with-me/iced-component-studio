@@ -13,15 +13,15 @@
     "lg": 14
   },
   "font": {
-    "sm": 13,
-    "md": 15,
+    "sm": 14,
+    "md": 16,
     "lg": 20,
     "xl": 28
   },
   "light": {
     "background": "#F7F8FC",
     "text": "#182438",
-    "primary": "#2358BE",
+    "primary": "#4F46E5",
     "success": "#166534",
     "danger": "#B42318",
     "warning": "#92400E"
@@ -29,9 +29,26 @@
   "dark": {
     "background": "#121B2A",
     "text": "#EDF2FA",
-    "primary": "#8DB7FF",
+    "primary": "#A5B4FC",
     "success": "#86EFAC",
     "danger": "#FCA5A5",
     "warning": "#FCD34D"
+  },
+  "control": {
+    "button_sm": 44,
+    "button_md": 48,
+    "button_lg": 56,
+    "checkbox": 24,
+    "slider": 36,
+    "progress": 10
+  },
+  "layout": {
+    "nav_width": 232,
+    "inspector_width": 340,
+    "wide_min": 1040,
+    "window_width": 1180,
+    "window_height": 760,
+    "min_width": 720,
+    "min_height": 520
   }
 }

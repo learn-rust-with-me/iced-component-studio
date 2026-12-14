@@ -1,0 +1,65 @@
+name: Phase 001 Read-only Handoff
+on:
+  push:
+    branches: [001-component-foundation]
+    paths:
+      - '.github/workflows/phase001-handoff.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lock:
+    name: Retrieve baseline lockfile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: shared-cargo-lock
+          run-id: 49202951986
+          github-token: ${{ github.token }}
+          path: handoff
+      - name: Verify and emit public lockfile
+        shell: bash
+        run: |
+          echo 'ada45c95a6bdaa1098632bdaaeba887a5f2e0573e63f9541c4b98c65c0ac4b0f  handoff/Cargo.lock' | sha256sum -c -
+          test "$(git hash-object handoff/Cargo.lock)" = 2b92afbe98c00d5f8f0e9380ea0f3fcd08a2eeb5
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          data = base64.b64encode(Path("handoff/Cargo.lock").read_bytes()).decode("ascii")
+          for offset in range(0, len(data), 3000):
+              print(f"HANDOFF_LOCK {offset//3000:04d} {data[offset:offset+3000]}")
+          print(f"HANDOFF_LOCK_END {len(data)}")
+          PY
+  format:
+    name: Produce Rustfmt candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Format Rust source
+        shell: bash
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup component add rustfmt
+          cargo fmt --all
+          cargo fmt --all -- --check
+      - name: Emit only formatted tracked Rust sources
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, subprocess
+          from pathlib import Path
+          paths = subprocess.check_output(["git","ls-files","*.rs"], text=True).splitlines()
+          for name in paths:
+              data = base64.b64encode(Path(name).read_bytes()).decode("ascii")
+              blob = subprocess.check_output(["git", "hash-object", name], text=True).strip()
+              print(f"HANDOFF_FILE_START {name} {blob} {len(data)}")
+              for offset in range(0, len(data), 3000):
+                  print(f"HANDOFF_FILE {name} {offset//3000:04d} {data[offset:offset+3000]}")
+              print(f"HANDOFF_FILE_END {name}")
+          PY

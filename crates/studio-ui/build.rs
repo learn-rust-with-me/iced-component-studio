@@ -11,10 +11,13 @@ fn main() {
         ("space", &["xs", "sm", "md", "lg", "xl"][..]),
         ("radius", &["sm", "md", "lg"][..]),
         ("font", &["sm", "md", "lg", "xl"][..]),
+        ("control", &["button_sm", "button_md", "button_lg", "checkbox", "slider", "progress"][..]),
+        ("layout", &["nav_width", "inspector_width", "wide_min", "window_width", "window_height", "min_width", "min_height"][..]),
     ] {
         for name in names {
             let value = tokens[group][*name].as_u64().expect("integer token");
-            assert!((1..=128).contains(&value), "token outside supported range");
+            let max = if group == "layout" { 4096 } else { 128 };
+            assert!((1..=max).contains(&value), "token outside supported range");
             out.push_str(&format!(
                 "pub const {}_{}: f32 = {}.0;\n",
                 group.to_uppercase(),

@@ -48,4 +48,4 @@ The pinned upstream stack list does not include Iced. Use the general `ux`, `sty
 4. Review recommendations before changes; record actual applied design decisions and tests.
 5. Exercise light/dark, keyboard/focus, states, clipping, scale and renderer behavior on real Windows/Linux desktops. No automatic WCAG certification.
 
-The separate `UI UX Tooling Smoke` workflow checks installation and search execution; it does not replace Rust CI or UAT. No runtime or visual changes are part of this tooling integration.
+The separate `UI UX Tooling Smoke` workflow checks installation and search execution; it does not replace Rust CI or UAT. The tooling integration itself did not modify the runtime. The subsequent native upgrade uses the verified search recommendations; see `DESIGN.md` and `docs/VALIDATION.md`.

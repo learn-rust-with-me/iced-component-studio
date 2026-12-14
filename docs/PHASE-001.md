@@ -15,8 +15,9 @@
 - FR-005: Clipboard copies Rust usage; examples requiring caller state/message identify this context; no claim that a fragment is a standalone program.
 - FR-006: Light/dark themes use one canonical token JSON file, with Rust constants generated during build.
 - FR-007: Percentage inputs are finite and bounded at 0–100; non-finite values become zero.
-- FR-008: Reset restores preview state while preserving selected component, search and theme.
+- FR-008: Reset restores preview state while preserving selected component, search, theme and compact pane.
 - FR-009: CPU-only is the default; optional GPU compile path is supported.
+- FR-010: Native responsive gallery uses three panes at sufficient width and compact Catalog/Preview/Inspector navigation otherwise; all eight previews have editable applicable properties and matching Rust usage.
 
 ## Acceptance scenarios
 - AC-01: Build the separate consumer example and exercise checkbox + button; disabled action must not change counter.
@@ -28,7 +29,7 @@
 - AC-07: Run CI on Windows/Linux; check optional GPU configuration; manual desktop launch on both OSes.
 
 ## Scope decisions
-Local-first, no database, no web UI, no drag/drop builder, no code-file export beyond snippets, no external publishing, no screen-reader conformance claim. Initial supported preview target: desktop window 1180 x 760 or larger; compact layout is a later feature.
+Local-first, no database, no web UI, no drag/drop builder, no code-file export beyond snippets, no external publishing, no screen-reader conformance claim. Initial window target 1180 x 760, requested minimum 720 x 520. Adaptive native layout is a candidate until runtime UAT.
 
 ## Development checklist
 Source implementation candidate (checked means file authored, NOT acceptance):
