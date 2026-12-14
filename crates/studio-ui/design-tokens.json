@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "space": {
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24
+  },
+  "radius": {
+    "sm": 6,
+    "md": 10,
+    "lg": 14
+  },
+  "font": {
+    "sm": 14,
+    "md": 16,
+    "lg": 20,
+    "xl": 28
+  },
+  "light": {
+    "background": "#F7F8FC",
+    "text": "#182438",
+    "primary": "#4F46E5",
+    "success": "#166534",
+    "danger": "#B42318",
+    "warning": "#92400E"
+  },
+  "dark": {
+    "background": "#121B2A",
+    "text": "#EDF2FA",
+    "primary": "#A5B4FC",
+    "success": "#86EFAC",
+    "danger": "#FCA5A5",
+    "warning": "#FCD34D"
+  },
+  "control": {
+    "button_sm": 44,
+    "button_md": 48,
+    "button_lg": 56,
+    "checkbox": 24,
+    "slider": 36,
+    "progress": 10
+  },
+  "layout": {
+    "nav_width": 232,
+    "inspector_width": 340,
+    "wide_min": 1040,
+    "window_width": 1180,
+    "window_height": 760,
+    "min_width": 720,
+    "min_height": 520
+  }
+}

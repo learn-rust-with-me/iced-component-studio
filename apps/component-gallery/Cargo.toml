@@ -1,0 +1,12 @@
+[package]
+name = "component-gallery"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+iced.workspace = true
+studio-ui.workspace = true
+
+[features]
+gpu = ["studio-ui/gpu", "iced/wgpu"]
